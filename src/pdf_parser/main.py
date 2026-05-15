@@ -1,9 +1,14 @@
 from pathlib import Path
 import typer
 
-from reader import read_pdf_words
-from parser import parse_delivery_note
-from export import export_delivery_notes
+try:
+    from .reader import read_pdf_words
+    from .parser import parse_delivery_note
+    from .export import export_delivery_notes
+except ImportError:
+    from reader import read_pdf_words
+    from parser import parse_delivery_note
+    from export import export_delivery_notes
 
 app = typer.Typer()
 

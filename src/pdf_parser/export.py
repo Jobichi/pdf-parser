@@ -1,7 +1,10 @@
 import csv
 from pathlib import Path
 
-from parser import DeliveryNote
+try:
+    from .parser import DeliveryNote
+except ImportError:
+    from parser import DeliveryNote
 
 CSV_FIELDS = [
     "archivo",

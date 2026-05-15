@@ -1,7 +1,10 @@
 import re
 from dataclasses import dataclass
 
-from reader import PdfWord
+try:
+    from .reader import PdfWord
+except ImportError:
+    from reader import PdfWord
 
 
 DATE_PATTERN = r"\b\d{2}/\d{2}/\d{4}\b"
