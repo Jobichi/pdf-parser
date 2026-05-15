@@ -12,9 +12,6 @@ Actualmente el parser está orientado a documentos con una estructura similar a 
 ## Requisitos
 
 - Python 3.10+
-- Dependencias de Python:
-  - `pdfplumber`
-  - `typer`
 
 ## Estructura del proyecto
 
@@ -30,21 +27,23 @@ Actualmente el parser está orientado a documentos con una estructura similar a 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install pdfplumber typer
+pip install -e .
 ```
+
+Esto instala las dependencias declaradas en `pyproject.toml` y registra el comando `pdf-parser`.
 
 ## Uso
 
 Desde la raíz del proyecto:
 
 ```bash
-python src/pdf_parser/main.py --help
+pdf-parser --help
 ```
 
 ### 1) Inspeccionar palabras extraídas
 
 ```bash
-python src/pdf_parser/main.py debug input/albaran_de_entrega.pdf
+pdf-parser debug input/albaran_de_entrega.pdf
 ```
 
 Muestra por consola las primeras palabras detectadas con su metadata (útil para depuración).
@@ -52,7 +51,7 @@ Muestra por consola las primeras palabras detectadas con su metadata (útil para
 ### 2) Parsear un único PDF
 
 ```bash
-python src/pdf_parser/main.py parse input/albaran_de_entrega.pdf
+pdf-parser parse input/albaran_de_entrega.pdf
 ```
 
 Imprime un objeto `DeliveryNote` con datos de cabecera y líneas detectadas.
@@ -60,13 +59,13 @@ Imprime un objeto `DeliveryNote` con datos de cabecera y líneas detectadas.
 ### 3) Exportar un único PDF a CSV
 
 ```bash
-python src/pdf_parser/main.py export input/albaran_de_entrega.pdf --output output/albaranes.csv
+pdf-parser export input/albaran_de_entrega.pdf --output output/albaranes.csv
 ```
 
 ### 4) Exportar todos los PDFs de una carpeta
 
 ```bash
-python src/pdf_parser/main.py export-folder input --output output/albaranes.csv
+pdf-parser export-folder input --output output/albaranes.csv
 ```
 
 Nota: `export_folder` en código Python se expone en CLI como `export-folder`.
@@ -107,5 +106,3 @@ Cada fila corresponde a una línea de detalle del albarán.
   - `albaran_de_entrega.pdf`
   - `albaran_de_entrega_2.pdf`
   - `albaran_more_pages.pdf`
-  - `3-Distribuidos_copia.pdf`
-- Ejemplo de salida en `output/albaranes.csv`.
